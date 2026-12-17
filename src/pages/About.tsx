@@ -28,18 +28,100 @@ import babysittingWeb from "../assets/images/babysittingbuddies.png"
 import persziWeb from "../assets/images/perzsi.png"
 import cyclexWeb from "../assets/images/cyclexafrica.png"
 
-const skills = [
-  { name: "HTML", icon: htmlIcon },
-  { name: "CSS", icon: cssIcon },
-  { name: "JavaScript", icon: jsIcon },
-  { name: "React", icon: reactIcon },
-  { name: "Flutter", icon: flutterIcon },
-  { name: "Tailwind CSS", icon: tailwindIcon },
-  { name: "Bootstrap", icon: bootstrapIcon },
-  { name: "Java", icon: javaIcon },
-  { name: "C#", icon: csharpIcon },
-  { name: "Python", icon: pythonIcon },
-  { name: "Figma", icon: figmaIcon },
+type Skill = { name: string; icon?: string }
+
+const skillGroups: { title: string; skills: Skill[] }[] = [
+  {
+    title: "AI & Machine Learning",
+    skills: [
+      { name: "Python", icon: pythonIcon },
+      { name: "LLM Integration" },
+      { name: "AI Agents" },
+      { name: "RAG" },
+      { name: "Model Context Protocol" },
+      { name: "Vector Databases" },
+    ],
+  },
+  {
+    title: "Frontend",
+    skills: [
+      { name: "HTML", icon: htmlIcon },
+      { name: "CSS", icon: cssIcon },
+      { name: "JavaScript", icon: jsIcon },
+      { name: "TypeScript" },
+      { name: "React", icon: reactIcon },
+      { name: "Next.js" },
+      { name: "Tailwind CSS", icon: tailwindIcon },
+      { name: "Bootstrap", icon: bootstrapIcon },
+    ],
+  },
+  {
+    title: "Mobile",
+    skills: [
+      { name: "Flutter", icon: flutterIcon },
+      { name: "React Native" },
+      { name: "Swift" },
+      { name: "Kotlin" },
+    ],
+  },
+  {
+    title: "Backend & APIs",
+    skills: [
+      { name: "Node.js" },
+      { name: "Java", icon: javaIcon },
+      { name: "Spring Boot" },
+      { name: "C#", icon: csharpIcon },
+      { name: ".NET" },
+      { name: "FastAPI" },
+      { name: "REST" },
+      { name: "GraphQL" },
+    ],
+  },
+  {
+    title: "Cloud & DevOps",
+    skills: [
+      { name: "AWS" },
+      { name: "Microsoft Azure" },
+      { name: "Google Cloud" },
+      { name: "Docker" },
+      { name: "Kubernetes" },
+      { name: "Terraform" },
+      { name: "CI/CD" },
+    ],
+  },
+  {
+    title: "Data & Analytics",
+    skills: [
+      { name: "SQL" },
+      { name: "PostgreSQL" },
+      { name: "MongoDB" },
+      { name: "Redis" },
+      { name: "Data Pipelines" },
+      { name: "Power BI" },
+    ],
+  },
+  {
+    title: "Security & Quality",
+    skills: [
+      { name: "Cloud Security" },
+      { name: "Identity & Access Management" },
+      { name: "OWASP Top 10" },
+      { name: "Penetration Testing" },
+      { name: "Playwright" },
+      { name: "API Testing" },
+    ],
+  },
+  {
+    title: "Design & Product",
+    skills: [
+      { name: "Figma", icon: figmaIcon },
+      { name: "UX Research" },
+      { name: "Design Systems" },
+      { name: "Agile / Scrum" },
+      { name: "Jira" },
+      { name: "Azure DevOps" },
+    ],
+  },
 ]
 
 const roles = [
@@ -102,14 +184,22 @@ const About = () => {
           <div className="max-w-2xl">
             <p className="text-sm font-medium uppercase tracking-wider text-ink-400">Our toolkit</p>
             <h2 className="mt-3 text-3xl font-semibold text-ink-900 md:text-4xl">Skills & Technologies</h2>
+            <p className="mt-4 text-ink-500">From AI-powered features to secure cloud infrastructure, we cover the full stack your product needs.</p>
           </div>
         </Reveal>
-        <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-          {skills.map((skill, index) => (
-            <Reveal key={skill.name} delay={index * 0.05}>
-              <div className="group flex h-full flex-col items-center justify-center gap-4 rounded-xl border border-ink-100 bg-white p-6 transition duration-300 hover:border-ink-900 hover:bg-ink-950">
-                <img src={skill.icon} alt="" className="h-10 w-10" />
-                <span className="text-sm font-medium text-ink-800 transition duration-300 group-hover:text-white">{skill.name}</span>
+        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {skillGroups.map((group, index) => (
+            <Reveal key={group.title} delay={index * 0.05}>
+              <div className="h-full rounded-xl border border-ink-100 bg-white p-6 transition duration-300 hover:border-ink-900 hover:shadow-sm">
+                <h3 className="text-base font-semibold text-ink-900">{group.title}</h3>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <li key={skill.name} className="flex items-center gap-2 rounded-full border border-ink-100 bg-ink-50 px-3 py-1.5 text-sm font-medium text-ink-800">
+                      {skill.icon && <img src={skill.icon} alt="" className="h-4 w-4" />}
+                      {skill.name}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </Reveal>
           ))}
